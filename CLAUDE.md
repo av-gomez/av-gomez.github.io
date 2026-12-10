@@ -2,14 +2,12 @@
 
 Sitio personal de Amanda Gomez Flores (Economía PUCP, IPA Perú). Es HTML y CSS propios, sin template. Se publica desde `docs/`.
 
-## Dónde va cada cosa
-- Contenido (proyectos, CV, publicaciones): `generar.py`. Para agregar un proyecto, suma un diccionario a `PROYECTOS`.
-- Versión en inglés: `contenido_en.py`, con las mismas claves que `PROYECTOS`. Todo proyecto nuevo debe tener su entrada ahí.
-- Diseño: `docs/estilos.css`. Estilo académico sobrio (dic. 2026): una columna, fondo blanco, serif en títulos, enlaces de texto. Las portadas de `images/portadas/` ya no se muestran en las fichas.
-- Fotos y figuras: `docs/images/` (JPG o WebP, menos de 400 KB).
-- PDFs y reportes: `docs/files/`.
-- Después de editar: `python generar.py`. Nunca edites a mano los `index.html` de `docs/`, porque se sobrescriben.
-- Los proyectos se publican en `/proyectos/` porque `/portfolio/` lo ocupa el repo antiguo av-gomez/portfolio.
+## Dónde va cada cosa (estructura desde dic. 2026)
+- Todo el contenido está en `sitio.py`, en inglés. Después de editar: `python sitio.py`. No edites a mano los `index.html` de `docs/`.
+- Páginas: portada corta (`/`), `/research/`, `/experience/`, `/data/`, `/contact/` y el CV en `docs/files/CV_Amanda_Gomez_Flores.pdf`.
+- Estilo: `docs/estilos.css`, sobrio y académico. El enlace al CSS lleva `?v=` con un hash para evitar caché.
+- Foto: `docs/images/foto-academica.jpg`.
+- Data & code muestra como máximo 5 proyectos. El resto queda en GitHub.
 
 ## Cómo escribir una tarjeta de proyecto
 1. Título que diga qué se hizo.
