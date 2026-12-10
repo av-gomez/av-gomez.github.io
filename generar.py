@@ -6,8 +6,8 @@ import contenido_en as EN
 DOCS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "docs")
 SITE = "https://av-gomez.github.io"
 NOMBRE = "Amanda Gomez Flores"
-BIO = ("Estudiante de último ciclo de Economía en la PUCP y practicante de investigación en IPA Perú. "
-       "Uso microdatos peruanos, econometría aplicada y evaluación de impacto para estudiar salud, desarrollo y políticas sociales.")
+BIO = ("Estudiante de último ciclo de Economía en la PUCP (egreso: marzo de 2027) y practicante de investigación en IPA Perú. "
+       "Trabajo con evaluaciones de impacto, limpieza y control de calidad de encuestas y econometría aplicada con microdatos peruanos, en salud, educación y políticas sociales.")
 CV_PDF = "/files/CV_Amanda_Gomez_Flores.pdf"
 CORREO = "amanda.gomez@pucp.edu.pe"
 GITHUB = "https://github.com/av-gomez"
@@ -15,9 +15,9 @@ LINKEDIN = "https://www.linkedin.com/in/amanda-gomez-flores"
 POST_LES = "https://lespucp.wixsite.com/laboratorio-de-estud/post/el-tiempo-que-nos-falta-pobreza-de-tiempo-g%C3%A9nero-y-el-rol-pendiente-de-las-pol%C3%ADticas-p%C3%BAblicas-en-e"
 
 TIPOS = [
+    ("inv", "Investigación", "Preguntas de salud, género y brechas con microdatos, y mis asistencias de investigación."),
     ("datos", "Dashboards y datos", "Sitios que cualquiera puede abrir, filtrar y revisar."),
     ("ia", "IA y agentes", "Herramientas de Claude Code, modelos y texto extraído de archivos."),
-    ("inv", "Investigación", "Preguntas de salud, género y brechas con microdatos, y mis asistencias de investigación."),
     ("imp", "Impacto y gestión", "Organizaciones estudiantiles, emprendimiento y rendición de cuentas."),
 ]
 
@@ -27,24 +27,6 @@ def L(texto, url):
 STREAMLIT = "Está en Streamlit Community Cloud: si estuvo inactivo, tarda un momento en despertar."
 
 PROYECTOS = [
- dict(slug="lis-dashboard", tipo="datos", destacado=True,
-  titulo="Dashboard de variables del LIS para 54 países",
-  pregunta="¿En qué países y años se pueden estudiar a la vez pensiones no contributivas y gasto de bolsillo en salud?",
-  num="1,060", num_label="bases auditadas en 54 países", img="lis-dashboard.webp", alt="Matriz de disponibilidad de variables del LIS",
-  stats=[("118","variables auditadas"),("1,060","bases de datos"),("54","países"),("5","vistas del sitio")],
-  links=[("Abrir demo","https://lis.amandavalery.workers.dev/")],
-  texto=[f'Como asistente de investigación de la Dra. Isabel Guerrero (Departamento de Economía, PUCP), revisé la disponibilidad y la calidad de cada variable del {L("Luxembourg Income Study","https://www.lisdatacenter.org/")}, por ejemplo <code>hi31</code> pensión no contributiva, <code>hc6</code> gasto en salud y <code>dhi</code> ingreso disponible.',
-         'El sitio tiene cinco vistas: combinaciones sugeridas, matriz de disponibilidad, cruce libre, ficha por país y diccionario. Para cualquier combinación de variables muestra en qué países y años están disponibles al mismo tiempo.'],
-  demo="https://lis.amandavalery.workers.dev/", nota="Los microdatos del LIS no se redistribuyen. El sitio solo muestra metadatos de disponibilidad.",
-  galeria=[("lis-combinaciones.webp","Vista de combinaciones sugeridas")]),
- dict(slug="portal-180dc", tipo="imp", destacado=True,
-  titulo="Portal de transparencia financiera de 180DC PUCP",
-  pregunta="¿Cómo verifica cualquier miembro en qué se gasta el dinero del grupo, sin saber programar?",
-  num="6", num_label="informes mensuales que cuadran mes a mes", img="180dc-portal.webp", alt="Portada del portal de transparencia de 180DC PUCP",
-  stats=[("6","informes mensuales"),("2","ciclos: 2026-1 y 2026-2"),("S/ 92.87","cierre de 2026-1 igual a la apertura de 2026-2")],
-  links=[("Abrir portal","https://av-gomez.github.io/sitio_180dc/"),("Código","https://github.com/av-gomez/sitio_180dc")],
-  texto=['La tesorería llena un Excel por mes y escribe en <code>config_mes.py</code> para qué fue cada gasto. <code>build.py</code> lee los Excel, calcula ingresos, egresos operativos, inversión y saldo, y genera el sitio estático. GitHub Actions lo publica en cada push.',
-         'El script comprueba que el saldo final de cada mes sea el saldo inicial del siguiente. Cada mes trae su Excel descargable para revisar línea por línea. El README está escrito para personas que no programan.']),
  dict(slug="tesis-proveedor-salud", tipo="inv", destacado=True,
   titulo="Tesis: ¿a dónde acude un peruano cuando se enferma?",
   pregunta="¿Qué lleva a una persona con una necesidad de salud a elegir lo público, lo privado, la farmacia o no atenderse?",
@@ -58,6 +40,33 @@ PROYECTOS = [
   galeria=[("tesis-aluvial.webp","Cómo cambian de proveedor las mismas personas entre 2022, 2023 y 2024. Panel balanceado.")],
   resumen=True),
 
+ dict(slug="lis-dashboard", tipo="datos", destacado=True,
+  titulo="Dashboard de variables del LIS para 54 países",
+  pregunta="¿En qué países y años se pueden estudiar a la vez pensiones no contributivas y gasto de bolsillo en salud?",
+  num="1,060", num_label="bases auditadas en 54 países", img="lis-dashboard.webp", alt="Matriz de disponibilidad de variables del LIS",
+  stats=[("118","variables auditadas"),("1,060","bases de datos"),("54","países"),("5","vistas del sitio")],
+  links=[("Abrir demo","https://lis.amandavalery.workers.dev/")],
+  texto=[f'Como asistente de investigación de la Dra. Isabel Guerrero (Departamento de Economía, PUCP), revisé la disponibilidad y la calidad de cada variable del {L("Luxembourg Income Study","https://www.lisdatacenter.org/")}, por ejemplo <code>hi31</code> pensión no contributiva, <code>hc6</code> gasto en salud y <code>dhi</code> ingreso disponible.',
+         'El sitio tiene cinco vistas: combinaciones sugeridas, matriz de disponibilidad, cruce libre, ficha por país y diccionario. Para cualquier combinación de variables muestra en qué países y años están disponibles al mismo tiempo.'],
+  demo="https://lis.amandavalery.workers.dev/", nota="Los microdatos del LIS no se redistribuyen. El sitio solo muestra metadatos de disponibilidad.",
+  galeria=[("lis-combinaciones.webp","Vista de combinaciones sugeridas")]),
+ dict(slug="portal-180dc", tipo="imp",
+  titulo="Portal de transparencia financiera de 180DC PUCP",
+  pregunta="¿Cómo verifica cualquier miembro en qué se gasta el dinero del grupo, sin saber programar?",
+  num="6", num_label="informes mensuales que cuadran mes a mes", img="180dc-portal.webp", alt="Portada del portal de transparencia de 180DC PUCP",
+  stats=[("6","informes mensuales"),("2","ciclos: 2026-1 y 2026-2"),("S/ 92.87","cierre de 2026-1 igual a la apertura de 2026-2")],
+  links=[("Abrir portal","https://av-gomez.github.io/sitio_180dc/"),("Código","https://github.com/av-gomez/sitio_180dc")],
+  texto=['La tesorería llena un Excel por mes y escribe en <code>config_mes.py</code> para qué fue cada gasto. <code>build.py</code> lee los Excel, calcula ingresos, egresos operativos, inversión y saldo, y genera el sitio estático. GitHub Actions lo publica en cada push.',
+         'El script comprueba que el saldo final de cada mes sea el saldo inicial del siguiente. Cada mes trae su Excel descargable para revisar línea por línea. El README está escrito para personas que no programan.']),
+ dict(slug="chacra-clara", tipo="datos",
+  titulo="Chacra Clara: tamizaje satelital de parcelas de café y cacao",
+  pregunta="¿Cómo puede una cooperativa revisar, parcela por parcela, si hubo deforestación después de 2020, como exige la Unión Europea?",
+  num="31/12/2020", num_label="fecha de corte de la EUDR que revisa cada parcela", img="proyecto-chacra-clara.webp", alt="Imagen Sentinel-2 de una parcela en Sandia, Puno, antes y después",
+  stats=[("Streamlit","app pública"),("Sentinel-2","imágenes satelitales abiertas"),("EUDR","Reglamento (UE) 2023/1115")],
+  links=[("Abrir demo","https://chacra-clara.streamlit.app"),("Código","https://github.com/av-gomez/chacra-clara")],
+  texto=['Proyecto final de la Diplomatura de Ciencia de Datos para las Ciencias Sociales y la Gestión Pública (Q-LAB PUCP), noviembre de 2026. La app valida la geometría de cada parcela, la cruza con datos abiertos de pérdida de bosque y la clasifica como sin deforestación detectada, revisar o posible deforestación después de 2020.',
+         'Es una herramienta de tamizaje para apoyar la debida diligencia de cooperativas y exportadoras. No es una certificación oficial: el resultado final lo valida un técnico.'],
+  nota=STREAMLIT, galeria=[("chacra-resultados.webp","Resultados por parcela en un escenario de prueba")]),
  dict(slug="salud-ipress", tipo="datos",
   titulo="Dashboard: ¿dónde te atiendes si te enfermas?",
   pregunta="¿Más establecimientos de salud significan más capacidad en cada departamento?",
@@ -73,9 +82,10 @@ PROYECTOS = [
   pregunta="¿Dónde arde, es una temporada excepcional y cuánto se quemó?",
   num="8,521", num_label="focos de calor en 7 días", img="proyecto-incendios.webp", alt="Mapa de focos de calor por distrito e incendios activos", fit="contain",
   stats=[("8,521","focos en 7 días"),("645","distritos"),("+74 %","sobre la media 2012-2025"),("1,946 ha","quemadas en Curahuasi")],
-  links=[("Código e informe","https://github.com/av-gomez/incendios-peru-2026")],
+  links=[("Código e informe","https://github.com/av-gomez/incendios-peru-2026"),("Monitor de Incendios Perú","https://alexanderquispe.github.io/incendios-peru/")],
   texto=['Un informe con datos públicos (VIIRS, Sentinel-2, WorldPop), con corte al 21 de octubre de 2026 y sin índices compuestos: cada variable se reporta medida, por separado.',
-         'También un reel de 58 segundos, con guion revisado por mí contra el informe y voz clonada con aviso visible.'],
+         'También fui una de los 32 estudiantes que construyeron el Monitor de Incendios Perú, un monitor abierto del curso de Alexander Quispe (Q-LAB PUCP).',
+         'Además hice un reel de 58 segundos, con guion revisado por mí contra el informe y voz clonada con aviso visible.'],
   galeria=[("incendios-dnbr.webp","Área quemada en Curahuasi, Sentinel-2")], video="Reel: incendios forestales"),
  dict(slug="crecimiento-mineria", tipo="datos",
   titulo="Crecimiento regional y minería en el Perú, 2007 a 2019",
@@ -95,14 +105,14 @@ PROYECTOS = [
   texto=[f'Escribí tres skills de {L("Claude Code","https://claude.com/claude-code")}: <code>limpiando-enaho</code> une los módulos y valida las cifras, <code>graficando-enaho</code> hace barras por área, sexo o edad, y <code>mapeando-enaho</code> hace un mapa por departamento unido por código de ubigeo.',
          'Las skills de gráfico y mapa piden correr primero la de limpieza si falta la base.'],
   galeria=[("enaho-area.webp","Pobreza por área de residencia, generada por la skill de gráficos")]),
- dict(slug="mcp-bcrp", tipo="ia",
+ dict(slug="mcp-bcrp", tipo="ia", destacado=True,
   titulo="Servidor MCP que conecta a Claude con las series oficiales del BCRP",
   pregunta="¿Responde mejor un asistente de IA si consulta la fuente oficial?",
   num="10 de 10", num_label="aciertos con el MCP; ninguno sin él", img="proyecto-mcp-bcrp.webp", alt="Comparación de aciertos de Claude con y sin el MCP", fit="contain",
   stats=[("10 de 10","aciertos con el MCP"),("0 de 10","aciertos sin él"),("17,167","series del BCRP"),("4","herramientas")],
-  links=[("Código","https://github.com/av-gomez/mcp-bcrp"),("Informe","https://github.com/av-gomez/mcp-bcrp/blob/master/informe.md"),("MCP Banco Mundial","https://github.com/av-gomez/mcp-bancomundial")],
+  links=[("Código","https://github.com/av-gomez/mcp-bcrp"),("Informe","https://github.com/av-gomez/mcp-bcrp/blob/master/informe.md")],
   texto=[f'Un servidor {L("MCP","https://modelcontextprotocol.io")} en Python para buscar series, descargar datos, resumir y comparar. Cada número viene con el código de la serie, el periodo y la URL de las {L("estadísticas del BCRP","https://estadisticas.bcrp.gob.pe/estadisticas/series/")}. Las cuentas las hace Python, no el modelo.',
-         'La prueba usó 10 preguntas sobre cifras recientes con Claude Haiku. Con el mismo enfoque hice un servidor para indicadores del Banco Mundial.']),
+         f'La prueba usó 10 preguntas sobre cifras recientes con Claude Haiku. Con el mismo enfoque hice un servidor para indicadores del {L("Banco Mundial","https://github.com/av-gomez/mcp-bancomundial")}.']),
  dict(slug="clasificador-titulares", tipo="ia",
   titulo="Clasificador de titulares de noticias peruanas con un Transformer",
   pregunta="¿Se pueden clasificar titulares sin anotación manual masiva?",
@@ -133,7 +143,7 @@ PROYECTOS = [
   pregunta="¿Cómo se reparte el trabajo no remunerado y qué falta en las políticas públicas?",
   num="4 h 48", num_label="al día en mujeres, frente a 1 h 35 en hombres", img="les-enut-grafico.webp", alt="Horas diarias por tipo de trabajo, según sexo", fit="contain", oscuro=True,
   stats=[("4 h 48 min","trabajo no remunerado, mujeres"),("1 h 35 min","trabajo no remunerado, hombres"),("2010 a 2024","periodo del estudio")],
-  links=[("Leer estudio",POST_LES),("Post","https://www.instagram.com/p/DKNPkrjuEAY/"),("Reel","https://www.instagram.com/p/DKN07YyMM3v/")],
+  links=[("Leer estudio",POST_LES),("Post en Instagram","https://www.instagram.com/p/DKNPkrjuEAY/")],
   texto=[f'Estudio de caso publicado en el {L("Laboratorio de Estudios Sociales","https://lespucp.wixsite.com/laboratorio-de-estud")}: Ybañez, M. y Gomez, A. (2025). <em>El tiempo que nos falta: Pobreza de tiempo, género y el rol pendiente de las políticas públicas en el Perú</em>. Las cifras vienen de la Encuesta Nacional de Uso del Tiempo 2024 (INEI).'],
   galeria=[("les-enut-efectos.webp","Pieza de difusión del LES sobre los efectos en las mujeres")]),
  dict(slug="elecciones-edicion-les", tipo="inv",
@@ -143,51 +153,53 @@ PROYECTOS = [
   stats=[("2","candidatos comparados"),("2","temas: salud y educación"),("3","colores del semáforo"),("3","columnas revisadas, aquí abajo")],
   links=[("LES en Instagram","https://www.instagram.com/les.pucp/"),("Sitio del LES","https://lespucp.wixsite.com/laboratorio-de-estud")],
   texto=['Apoyé directamente la comparación de planes de gobierno de las Elecciones 2026. El semáforo indica si la propuesta está y se explica, está pero no se explica, o no se encuentra en el plan. También apoyé la guía <em>Propuestas en verde</em> y el conversatorio <em>Nakama y nación</em>.',
-         f'Como coordinadora de investigación académica reviso que los textos estén bien escritos, tengan buen contenido académico y puedan pasar por otros expertos. Algunas columnas que revisé: {L("PBI y bienestar social","https://www.instagram.com/p/DYkuoJrFgam/")}, {L("vouchers y educación pública","https://www.instagram.com/p/DOY-XBbDgQp/")} y {L("polarización y derechos humanos","https://www.instagram.com/p/DdmeCgHltEh/")}.'],
+         f'Como subdirectora de la Comisión de Investigación Académica revisé que los textos estén bien escritos, tengan buen contenido académico y puedan pasar por otros expertos. Algunas columnas que revisé: {L("PBI y bienestar social","https://www.instagram.com/p/DYkuoJrFgam/")}, {L("vouchers y educación pública","https://www.instagram.com/p/DOY-XBbDgQp/")} y {L("polarización y derechos humanos","https://www.instagram.com/p/DdmeCgHltEh/")}.'],
   galeria=[("les-semaforo-educacion.webp","Semáforo aplicado a educación"),("les-propuestas-verde.webp","Guía Propuestas en verde"),("les-nakama.webp","Conversatorio Nakama y nación")]),
 
  dict(slug="ra-misfits", tipo="inv", grupo="ra", con="Isabel Guerrero",
-  titulo="Reglas en uso y gobernanza forestal en la Amazonía",
-  pregunta="¿Cómo diagnosticar desajustes entre las reglas formales y las que se usan en el bosque?",
-  num="929 mil ha", num_label="de bosque tropical en la cuenca del Aguaytía", img="portadas/ra-misfits.webp", alt="Portada: bosque amazónico en Padre Abad, Ucayali",
-  stats=[("929 mil ha","bosque tropical, cuenca del Aguaytía"),("-27 %","bosque primario, 2002 a 2025"),("Padre Abad","caso de estudio en Ucayali")],
+  titulo="Planes de calidad de vida y bienestar comunal",
+  pregunta="¿Cómo se relacionan los planes de calidad de vida de las comunidades con su bienestar?",
+  num="4 fuentes", num_label="complementarias para el análisis de salud y educación", img="portadas/ra-misfits.webp", alt="Portada del proyecto",
+  stats=[("RENIPRESS","establecimientos de salud"),("IRA/EDA","infecciones respiratorias y diarreicas"),("Gasto público","por sector"),("Censo educativo","indicadores de educación")],
   links=[],
-  texto=['Asistencia de investigación en el estudio <em>Rules-in-Use as Evidence of Institutional Fit</em>, de Cathy Rubiños e Isabel Guerrero, sobre por qué persiste el incumplimiento entre pequeñas empresas forestales que buscan formalizarse.',
-         'Es un estudio de caso cualitativo basado en entrevistas de campo. Las reglas formales y las reglas en uso se codifican con Institutional Grammar.'],
-  nota="Estudio en curso: aquí no se muestran sus resultados. Las cifras describen la zona de estudio."),
+  texto=['Asistencia de investigación en el estudio de Cathy Rubiños e Isabel Guerrero sobre planes de calidad de vida y bienestar comunal. El estudio usa una base cualitativa y cuantitativa construida a partir de entrevistas en comunidades.',
+         'Hice el análisis de salud y educación con bases complementarias: establecimientos de salud (RENIPRESS), casos de infecciones respiratorias y diarreicas agudas (IRA/EDA), gasto público y censos educativos. También preparé visualizaciones y presentaciones.'],
+  nota="Estudio en curso: aquí no se muestran sus resultados."),
  dict(slug="ra-movilidad", tipo="inv", grupo="ra", con="Guerrero y Alba-Vivar",
-  titulo="Movilidad urbana, educación y bienestar",
-  pregunta="¿Cómo se relaciona la movilidad en la ciudad con la educación y el bienestar?",
-  num="Python", num_label="econometría y geolocalización", img="portadas/ra-movilidad.webp", alt="Portada: rutas sobre una ciudad",
-  stats=[("Python","análisis y geolocalización"),("Econometría","método principal"),("6 meses","marzo a agosto de 2026")],
+  titulo="Movilidad urbana y rendimiento académico",
+  pregunta="¿Cómo se relaciona la movilidad en la ciudad con el rendimiento académico de los estudiantes?",
+  num="Panel", num_label="construido a partir de registros administrativos", img="portadas/ra-movilidad.webp", alt="Portada: rutas sobre una ciudad",
+  stats=[("Python","limpieza, mapas y geolocalización"),("API de Google","consultas de rutas y ubicaciones"),("6 meses","marzo a agosto de 2026")],
   links=[("Investigación de Alba-Vivar","https://fabiolaalbavivar.com/research")],
-  texto=['Con las profesoras Isabel Guerrero y Fabiola Alba-Vivar, analicé datos de movilidad urbana, educación y bienestar con econometría y geolocalización en Python.'],
+  texto=['Con las profesoras Fabiola Alba-Vivar e Isabel Guerrero, en un estudio sobre movilidad y rendimiento académico con registros administrativos de la PUCP.',
+         'Hice la revisión de literatura, la limpieza y construcción de variables, la búsqueda de bases complementarias y la construcción de la base panel. Geolocalicé direcciones con Python y la API de Google, e hice mapas, gráficos y presentaciones.'],
   nota="Aquí no se muestran resultados no publicados de esta investigación."),
  dict(slug="ra-francke", tipo="inv", grupo="ra", con="Pedro Francke",
-  titulo="Maternidad infantil con microdatos censales",
-  pregunta="¿Cómo usar microdatos censales para estudiar la maternidad infantil?",
-  num="Censos", num_label="microdatos procesados en Stata", img="portadas/ra-francke.webp", alt="Portada: Stata y microdatos censales",
-  stats=[("4 meses","diciembre de 2025 a marzo de 2026"),("Stata","lenguaje del análisis"),("Censos","fuente de los datos")],
-  links=[("Mi tesis con él","/proyectos/tesis-proveedor-salud/")],
-  texto=['En la PUCP procesé microdatos censales en Stata y trabajé en modelos econométricos sobre maternidad infantil e interseccionalidad.',
+  titulo="Mortalidad de la niñez indígena en la selva peruana",
+  pregunta="¿Qué factores explican que los niños indígenas amazónicos tengan una mortalidad mayor?",
+  num="Publicado", num_label="en Anales de la Facultad de Medicina, UNMSM", img="portadas/ra-francke.webp", alt="Portada: Stata y microdatos censales",
+  stats=[("Stata","análisis y tablas de regresión"),("4 meses","diciembre de 2025 a marzo de 2026"),("Apoyo","envío a la revista")],
+  links=[("Leer artículo","https://revistasinvestigacion.unmsm.edu.pe/index.php/anales/article/view/32769")],
+  texto=['Como asistente de investigación del profesor Pedro Francke, hice análisis en Stata, visualizaciones y tablas de regresión, y apoyé el envío a la revista del artículo <em>Mortalidad de la niñez indígena en la selva peruana: factores asociados y discriminación</em> (Francke, Huaroto y Vivas).',
          f'Pedro Francke también es el asesor de {L("mi tesis","/proyectos/tesis-proveedor-salud/")}.'],
-  nota="Aquí no se muestran resultados no publicados de esta investigación."),
+  nota="Participé como asistente de investigación, no como coautora."),
  dict(slug="ra-francke-2", tipo="inv", grupo="ra", con="Pedro Francke",
-  titulo="Maternidad adolescente con microdatos censales",
-  pregunta="¿Cómo usar microdatos censales para estudiar la maternidad adolescente?",
-  num="Censos", num_label="microdatos procesados en Stata", img="portadas/ra-francke-2.webp", alt="Portada: Stata y microdatos censales",
-  stats=[("4 meses","diciembre de 2025 a marzo de 2026"),("Stata","lenguaje del análisis"),("Censos","fuente de los datos")],
-  links=[("Mi tesis con él","/proyectos/tesis-proveedor-salud/")],
-  texto=['Con el profesor Pedro Francke, en la PUCP, trabajé con microdatos censales en Stata sobre maternidad adolescente.'],
-  nota="Aquí no se muestran resultados no publicados de esta investigación."),
+  titulo="Desigualdades persistentes en la maternidad adolescente",
+  pregunta="¿Qué brechas persisten en la maternidad adolescente en el Perú entre 1981 y 2017?",
+  num="Q1", num_label="publicado en SSM - Population Health", img="portadas/ra-francke-2.webp", alt="Portada: Stata y microdatos censales",
+  stats=[("Censos","microdatos de 1981 a 2017"),("Stata","análisis y tablas"),("Interseccionalidad","análisis posterior con censos")],
+  links=[("Leer artículo","https://www.sciencedirect.com/science/article/pii/S2352827326000273")],
+  texto=['Apoyé el análisis en Stata y el envío a la revista del artículo <em>Persistent inequalities in adolescent motherhood in Peru (1981-2017): From wide approaches to intercategorical mapping</em> (Francke, Huaroto, Vivas y Mendoza).',
+         'Después hice un análisis de interseccionalidad con censos nacionales: limpieza según el diseño del estudio, gráficos, tablas y revisión de literatura.'],
+  nota="Participé como asistente de investigación, no como coautora."),
  dict(slug="ipa-emc", tipo="inv", grupo="ra", con="IPA Perú",
   titulo="Eligiendo mi Camino: evaluación de tutores de IA en colegios de Lima",
   pregunta="¿Qué efecto tiene un tutor de IA en estudiantes de 5.º de secundaria?",
   num="105 colegios", num_label="en la línea final 2, en cuatro zonas de Lima", img="portadas/ipa-emc.webp", alt="Portada: tres grupos de colegios en un diseño experimental",
-  stats=[("105","colegios en la línea final 2"),("3","grupos: dos tutores y control"),("149","sesiones cualitativas organizadas, de 95 colegios")],
+  stats=[("105","colegios en la línea final 2"),("3","grupos: dos tutores y control"),("152","audios cualitativos organizados, de 95 colegios")],
   links=[("Programa en el Banco Mundial","https://www.worldbank.org/en/country/peru/brief/eligiendo-mi-camino"),("IPA Perú","https://www.poverty-action.org/peru")],
   texto=['IPA evalúa este programa, financiado por el Banco Mundial y ganador del Premio de Innovación del Grupo Banco Mundial, con un diseño experimental. Tiene un tutor de matemáticas y un tutor vocacional con IA.',
-         '<strong>Qué hago:</strong> corregí el dashboard del reporte de avance, hago seguimiento al tracker de agendamiento y preparé en Overleaf la presentación de capacitación para encuestadores. Antes organicé los audios del componente cualitativo.'],
+         '<strong>Qué hago:</strong> limpié las auditorías del endline en Stata, diseñé el tracker de agendamiento de la línea final 2 y corregí el dashboard de avance de campo (unas 4,800 fórmulas revisadas). Preparé en LaTeX/Beamer la capacitación de encuestadores, asigné visitas de auditoría y revisé los cruces entre las bases de IPA y del Banco Mundial. Antes organicé 152 audios y unas 520 fichas del componente cualitativo.'],
   nota="Evaluación en curso: aquí solo aparecen el diseño general y mis tareas, sin resultados ni datos."),
  dict(slug="ipa-eib", tipo="inv", grupo="ra", con="IPA Perú",
   titulo="Encuesta a docentes de Escuelas Interculturales Bilingües",
@@ -196,7 +208,7 @@ PROYECTOS = [
   stats=[("4","países con el mismo instrumento"),("SurveyCTO","recolección"),("Stata","limpieza y reportes"),("R Shiny","dashboard de avance")],
   links=[("IPA Perú","https://www.poverty-action.org/peru")],
   texto=['Estudio comparativo financiado por el BID. La encuesta es autoadministrada y pregunta por formación, dominio de la lengua, relación con la comunidad, prácticas del modelo EIB, materiales e intención de seguir enseñando.',
-         '<strong>Qué hago:</strong> actualizo el reporte Perú y Surinam (descarga desde SurveyCTO, limpieza y reportes en Stata) y el dashboard de avance de Perú en R Shiny.'],
+         '<strong>Qué hago:</strong> adapté el do-file de limpieza para incluir a Perú y comprobé con una prueba de regresión que los otros tres países no cambiaban. Descargo los datos de SurveyCTO, actualizo los reportes de Surinam en Stata y el dashboard de avance de Perú en R Shiny, y coordiné a 196 especialistas de DRE y UGEL de 23 regiones para el seguimiento de la encuesta.'],
   nota="Estudio en curso: aquí solo aparecen el diseño general y mis tareas, sin resultados ni datos."),
 
  dict(slug="rikuy-salud", tipo="imp",
@@ -213,7 +225,7 @@ PROYECTOS = [
   pregunta="¿Cómo consigue fondos una organización estudiantil y cómo rinde cuentas?",
   num="3 talleres", num_label="de Conexión 180, además de una rifa pro fondos", img="180dc-conexion-1.webp", alt="Afiche de un taller de Conexión 180",
   stats=[("3","talleres virtuales de Conexión 180"),("1","rifa pro fondos"),("1","ONG asesorada: Sálvame Pucallpa")],
-  links=[("Conexión 180","https://www.instagram.com/p/DaGVMIxEdIf/"),("Sálvame Pucallpa","https://www.instagram.com/salvamepucallpa/"),("180DC PUCP","https://www.instagram.com/180dcpucp/")],
+  links=[("Conexión 180","https://www.instagram.com/p/DaGVMIxEdIf/"),("180DC PUCP en Instagram","https://www.instagram.com/180dcpucp/")],
   texto=[f'Como directora de finanzas organicé <em>Conexión 180</em>, tres talleres virtuales del 1 al 3 de julio sobre emprendimiento, finanzas con IA y finanzas personales, además de una rifa pro fondos. También sumé el {L("portal de transparencia financiera","/proyectos/portal-180dc/")}.',
          f'Antes fui consultora de estrategia para la ONG {L("Sálvame Pucallpa","https://www.facebook.com/salvamepucallpa/")}: diagnóstico organizacional y estrategia de recaudación de fondos.'],
   galeria=[("180dc-conexion-2.webp","Taller de Conexión 180"),("180dc-conexion-3.webp","Taller de Conexión 180")]),
@@ -231,6 +243,8 @@ PUBLICACIONES = [
  ("2026","Factores asociados a la elección de proveedor de salud ante un episodio de morbilidad: evidencia a partir de la ENAHO Panel (2022-2024)","Gomez, A. Tesis de licenciatura en curso, PUCP.","/proyectos/tesis-proveedor-salud/#resumen","Leer resumen","inv"),
  ("2025","El tiempo que nos falta: Pobreza de tiempo, género y el rol pendiente de las políticas públicas en el Perú","Ybañez, M. y Gomez, A. Blog del Laboratorio de Estudios Sociales (LES), PUCP.",POST_LES,"Leer estudio","imp"),
  ("2025","Determinantes del uso de servicios de salud formales en la población adulta mayor en el Perú","Gomez, A. Documento de trabajo.",None,None,"datos"),
+ ("RA","Persistent inequalities in adolescent motherhood in Peru (1981-2017): From wide approaches to intercategorical mapping","Francke, P., Huaroto, C., Vivas, C. y Mendoza, R. SSM - Population Health (Q1). Participé como asistente de investigación.","https://www.sciencedirect.com/science/article/pii/S2352827326000273","Leer artículo","inv"),
+ ("RA","Mortalidad de la niñez indígena en la selva peruana: factores asociados y discriminación","Francke, P., Huaroto, C. y Vivas, C. Anales de la Facultad de Medicina, UNMSM. Participé como asistente de investigación.","https://revistasinvestigacion.unmsm.edu.pe/index.php/anales/article/view/32769","Leer artículo","inv"),
 ]
 
 RESUMEN_TESIS = open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"resumen_tesis.txt"),encoding="utf-8").read().strip()
@@ -238,20 +252,20 @@ RESUMEN_TESIS = open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"re
 e = html.escape
 TIPO = {t[0]: t for t in TIPOS}
 UI_ES = dict(proyectos="Proyectos", publicaciones="Publicaciones", cv="CV", pdf="PDF", saltar="Saltar al contenido",
-    correo="Correo", cv_pdf="CV en PDF", lima="Lima, Perú", detalle="Ver detalle",
-    sobre="Economía · Datos · Salud y desarrollo", descargar="Descargar CV", ver="Ver proyectos",
+    correo="Correo", cv_pdf="CV en PDF (inglés)", lima="Lima, Perú", detalle="Ver detalle",
+    sobre="Economía aplicada · Evaluación de impacto · Datos", descargar="Descargar CV", ver="Ver proyectos",
     f1="países en un dashboard", f2="aciertos con mi MCP", f3="Seminario de Tesis 1",
     c1="bases auditadas", c2="observaciones en mi tesis", c3="pobreza replicada de la ENAHO", c4="informes financieros públicos",
-    mejores="Mis tres mejores proyectos", mejores_sub="Abre la demo, mira el código o entra al detalle.",
+    mejores="Proyectos destacados", mejores_sub="Abre la demo, mira el código o entra al detalle.",
     todos="Todos los proyectos, por tipo", destacado="Destacado de este tipo:",
     piezas="Investigación convertida en piezas para todos", piezas_sub="Parte de lo que coordiné y apoyé en el",
     les="Laboratorio de Estudios Sociales", donde="Dónde he trabajado", cv_completo="Ver el CV completo",
-    p1="Practicante de investigación", p2="Asistente de investigación", p3="Coordinadora de investigación académica", p4="Consultora y directora de finanzas",
-    p1f="ago. 2026 - presente", p2f="mar. - ago. 2026", p3f="mar. 2025 - presente", p4f="ago. 2025 - presente",
+    p1="Practicante de investigación", p2="Asistente de investigación", p3="Subdirectora de investigación académica", p4="Consultora y directora de finanzas",
+    p1f="ago. 2026 - presente", p2f="mar. - dic. 2026", p3f="mar. 2025 - oct. 2026", p4f="ago. 2025 - jul. 2026",
     p2n="Departamento de Economía, PUCP", p3n="Laboratorio de Estudios Sociales", herr=["Stata","R y Quarto","Python","SQL","SurveyCTO","LaTeX","GitHub Actions","Claude Code"],
     que="Qué hice", prueba="Pruébalo aquí", resumen="Resumen de la tesis", anterior="Anterior", siguiente="Siguiente",
-    pub_sub="Tesis, estudios de caso y documentos de trabajo.", leer_resumen="Leer resumen", leer_estudio="Leer estudio",
-    ra_t="Asistencia de investigación", ra_s="Proyectos en los que apoyo o apoyé a otros investigadores. Con Isabel Guerrero también hice el dashboard del", cv_bajar="Descargar PDF", no_existe="Esta página no existe", volver="Volver al inicio")
+    pub_sub="Tesis, estudios de caso, documentos de trabajo y artículos publicados en los que fui asistente de investigación (RA).", leer_resumen="Leer resumen", leer_estudio="Leer estudio", leer_articulo="Leer artículo",
+    ra_t="Asistencia de investigación", ra_s="Proyectos en los que apoyo o apoyé a otros investigadores. Con Isabel Guerrero también hice el dashboard del", cv_bajar="Descargar PDF (inglés)", no_existe="Esta página no existe", volver="Volver al inicio")
 
 LANG = "es"
 def U(k): return (UI_ES if LANG == "es" else EN.UI)[k]
@@ -472,7 +486,7 @@ def publicaciones():
     for i, (anio, tit, cita, url, lab, tp) in enumerate(PUBLICACIONES):
         if LANG == "en":
             cita = EN.PUBLICACIONES[i]
-            lab = {"Leer resumen": U("leer_resumen"), "Leer estudio": U("leer_estudio")}.get(lab, lab)
+            lab = {"Leer resumen": U("leer_resumen"), "Leer estudio": U("leer_estudio"), "Leer artículo": U("leer_articulo")}.get(lab, lab)
         flecha = ' <span aria-hidden="true">↗</span>' if url and url.startswith("http") else ""
         b = f'<div class="pills"><a class="pill pill-fuerte" href="{url}"{link_attr(url)}>{lab}{flecha}</a></div>' if url else ""
         items += f'<article class="pub tipo-{tp}"><span class="anio">{anio}</span><div><h2>{e(tit)}</h2><p>{e(cita)}</p>{b}</div></article>'
@@ -490,50 +504,55 @@ def cv_es(PJ):
     return [
  ("Experiencia en investigación","ia",[
   (L("Innovations for Poverty Action (IPA) Perú","https://www.poverty-action.org/peru"),"Practicante de Investigación · ago. 2026 - presente",[
-    L("Eligiendo mi Camino",PJ+"ipa-emc/")+" (Banco Mundial): dashboard del reporte de avance, seguimiento al tracker de agendamiento, capacitación de encuestadores y organización de audios cualitativos.",
-    L("Encuesta a docentes EIB",PJ+"ipa-eib/")+" (BID): descarga desde SurveyCTO, limpieza y reportes en Stata; dashboard de avance en R Shiny.",
-    "Apoyo en una evaluación de impacto (RCT) sobre capital semilla para microemprendimientos: actualización de reportes en LaTeX para los investigadores principales y control de referencias de tablas.",
-    "Desarrollo de proyectos: fortalecimiento de la matriz de emparejamiento entre ideas de investigación y fondos, y notas conceptuales para donantes.",
-    "Apoyo en un piloto cualitativo con gobiernos locales (entrevistas semiestructuradas y notas de campo)."]),
-  ("Departamento de Economía, PUCP",f'Asistente de Investigación, Profs. Isabel Guerrero y {L("Fabiola Alba-Vivar","https://fabiolaalbavivar.com/")} · mar. 2026 - ago. 2026',[
-    L("Auditoría de 118 variables del Luxembourg Income Study",PJ+"lis-dashboard/")+" en 1,060 bases de 54 países para un estudio sobre pensiones no contributivas y gasto de bolsillo en salud; dashboard web de disponibilidad de variables.",
-    L("Análisis de datos de movilidad urbana, educación y bienestar",PJ+"ra-movilidad/")+" con econometría y geolocalización en Python.",
-    L("Gobernanza forestal en la Amazonía",PJ+"ra-misfits/")+": asistencia en el estudio de Cathy Rubiños e Isabel Guerrero.",
-    "Revisión sistemática de literatura y análisis mixto para diagnósticos económicos."]),
-  ("PUCP","Asistente de Investigación, Prof. Pedro Francke · dic. 2025 - mar. 2026",["Procesamiento de microdatos censales en Stata y modelos econométricos sobre "+L("maternidad infantil",PJ+"ra-francke/")+", "+L("maternidad adolescente",PJ+"ra-francke-2/")+" e interseccionalidad."]),
-  ("PUCP","Asistente de Investigación · ago. 2025 - nov. 2025",["Revisión de literatura y marco teórico sobre liderazgo político femenino y violencia contra la mujer."]),
+    L("Eligiendo mi Camino",PJ+"ipa-emc/")+" (Banco Mundial; evaluación experimental de tutores de IA en 105 colegios de Lima): limpieza de auditorías en Stata, tracker y dashboard de avance de campo, capacitación de encuestadores en LaTeX/Beamer y organización de 152 audios cualitativos.",
+    L("Encuesta a docentes EIB",PJ+"ipa-eib/")+" (BID; Perú, Ecuador, Guatemala y Surinam): adaptación del pipeline de limpieza en Stata con prueba de regresión, unas 19 mil encuestas descargadas de SurveyCTO, reportes de Surinam y dashboard en R Shiny para el MINEDU.",
+    "Empadronamiento SISFOH en San Juan de Lurigancho (GIZ): evaluaciones autocalificadas con Google Apps Script y análisis de resultados en Python para 39 personas capacitadas.",
+    "RCT de capital semilla para 1,670 emprendedores venezolanos (Save the Children): replicación y actualización de tablas en LaTeX, incluidas las de efectos heterogéneos (GenDML); diagnóstico de consistencia de variables en un pipeline de unos 250 do-files.",
+    "Revisiones de literatura: matriz de 22 estudios para una posible evaluación del Bono de Arrendamiento (MVCS) y matriz de 32 papers para una propuesta a la Jacobs Foundation (seguimiento del RCT de Volar).",
+    "Estudio cualitativo sobre trata de personas con serenazgos (Lima, Tumbes y Zarumilla): notas de campo, organización de 24 entrevistas y mapa de zonas de riesgo en Python.",
+    "Desarrollo de proyectos: dos notas conceptuales para nuevas propuestas."]),
+  ("Departamento de Economía, PUCP",f'Asistente de Investigación, Profs. Isabel Guerrero y {L("Fabiola Alba-Vivar","https://fabiolaalbavivar.com/")} · mar. 2026 - dic. 2026',[
+    L("Movilidad urbana y rendimiento académico",PJ+"ra-movilidad/")+": base panel con registros administrativos, geolocalización con Python y la API de Google, mapas y presentaciones.",
+    L("Planes de calidad de vida y bienestar comunal",PJ+"ra-misfits/")+" (Rubiños y Guerrero): análisis de salud y educación con RENIPRESS, IRA/EDA, gasto público y censos educativos.",
+    L("Auditoría de 118 variables del Luxembourg Income Study",PJ+"lis-dashboard/")+" en 1,060 bases de 54 países (proyecto de Noelia Bernal e Isabel Guerrero); dashboard web de disponibilidad."]),
+  ("PUCP","Asistente de Investigación, Prof. Pedro Francke · dic. 2025 - mar. 2026",[
+    "Análisis en Stata, visualizaciones y tablas de regresión, y apoyo en el envío de dos artículos publicados: "+L("maternidad adolescente",PJ+"ra-francke-2/")+" (SSM - Population Health, Q1) y "+L("mortalidad de la niñez indígena",PJ+"ra-francke/")+" (Anales de la Facultad de Medicina, UNMSM).",
+    "Análisis de interseccionalidad con censos nacionales."]),
  ]),
  ("Educación","datos",[
-  (L("Pontificia Universidad Católica del Perú (PUCP)","https://www.pucp.edu.pe/"),"Bachillerato en Economía · 2021 - presente (último ciclo, 2026-2; término de cursos previsto: dic. 2026)",[
-    "Cursos relevantes: Microeconometría Intermedia, Economía Pública, Pobreza, Desigualdad y Políticas Sociales, Finanzas Corporativas, Regulación Financiera, Temas de Desarrollo Económico, Temas en Políticas Públicas y Gestión Pública.",
+  (L("Pontificia Universidad Católica del Perú (PUCP)","https://www.pucp.edu.pe/"),"Bachillerato en Economía · 2021 - presente (egreso previsto: marzo de 2027)",[
+    "Cursos relevantes: Econometría Intermedia, Economía Pública, Pobreza, Desigualdad y Políticas Sociales, Economía del Comportamiento y Experimental, Organización Industrial, Finanzas Corporativas.",
     L("Tesis",PJ+"tesis-proveedor-salud/")+': "Factores asociados a la elección de proveedor de salud ante un episodio de morbilidad: evidencia a partir de la ENAHO Panel (2022-2024)". Asesor: Pedro Francke.']),
-  (L("Q-LAB PUCP","https://qlab.pucp.edu.pe/"),"Diplomatura de Especialización en Ciencia de Datos para las Ciencias Sociales y Gestión Pública · ago. 2026 - abr. 2027 (en curso)",["Cursos: Fundamentos de Python, Fundamentos de R, Estadística para Ciencia de Datos, Matemática para Ciencia de Datos, entre otros."]),
+  (L("Q-LAB PUCP","https://qlab.pucp.edu.pe/"),"Diplomatura de Especialización en Ciencia de Datos para las Ciencias Sociales y Gestión Pública · 2026 - abr. 2027 (en curso)",["Cursos: Fundamentos de Python, Fundamentos de R, Python Intermedio, Machine Learning, entre otros. Proyecto final: "+L("Chacra Clara",PJ+"chacra-clara/")+"."]),
   ("Q-LAB PUCP, Summer School de Métodos Cuantitativos","ene. - feb. 2025",[
     "Econometría Aplicada Avanzada (32 h; Rubin, DiD, IV, control sintético, RDD). Nota 16.","Introducción a Machine Learning para CCSS y Gestión Pública (32 h). Nota 16.","Machine Learning para Macroeconomía (32 h; series de tiempo, deep learning). Nota 16.","Fundamentos de Programación en Python (16 h). Nota 18."]),
  ]),
- ("Consultoría, emprendimiento y liderazgo","imp",[
-  (L("180 Degrees Consulting PUCP",PJ+"180dc-gestion/"),"Consultora y directora de finanzas · ago. 2025 - presente",[
-    "Consultora de estrategia del proyecto "+L("Sálvame Pucallpa","https://www.instagram.com/salvamepucallpa/")+" (ciclo 2025-2): diagnóstico organizacional y estrategia de recaudación de fondos para una ONG.",
-    "Directora de finanzas: organización de una rifa pro fondos y de los talleres "+L("Conexión 180","https://www.instagram.com/p/DaGVMIxEdIf/")+".",
-    "Desarrollo del "+L("Portal de Transparencia Financiera",PJ+"portal-180dc/")+" del grupo (Python, GitHub Actions)."]),
-  (L("Laboratorio de Estudios Sociales (LES), PUCP",PJ+"elecciones-edicion-les/"),"Coordinadora de Investigación Académica · mar. 2025 - presente",["Líneas de investigación sobre "+L("pobreza de tiempo y género",PJ+"pobreza-de-tiempo/")+"; supervisión de publicaciones estudiantiles; traducción de resultados técnicos a notas de política."]),
-  ("ID-One","Responsable de Finanzas y Modelo de Negocio · 2026 - presente",["Startup B2B de verificación de identidad digital; costos unitarios por verificación y modelo de negocio. Programa de incubación NEXPRO 2026-2 (NEXUM, CIDE PUCP)."]),
-  (L("Rikuy Salud",PJ+"rikuy-salud/"),"Cofundadora · 2026",["Idea de app para orientar a pacientes en el sistema de salud público peruano (datos abiertos de RENIPRESS y SUSALUD). Laboratorio de Emprendimientos 2026, EQUIPU PUCP. Equipo de cinco personas."]),
+ ("Liderazgo, consultoría y emprendimiento","imp",[
+  (L("Laboratorio de Estudios Sociales (LES), PUCP",PJ+"elecciones-edicion-les/"),"Subdirectora de la Comisión de Investigación Académica · ago. 2025 - oct. 2026 (miembro desde mar. 2025)",["Trabajo editorial, revisión de columnas y preparación de materiales para eventos. Estudio sobre "+L("pobreza de tiempo y género",PJ+"pobreza-de-tiempo/")+"."]),
+  ("Revista Económica, PUCP","Área de Investigación Académica · jul. 2025 - presente (marketing digital, mar. - jul. 2025)",[
+    "Redactora y luego editora de Políticas Públicas: coordinación con profesores para la revisión de estudios del área.",
+    "Viaje anual de investigación a Trujillo (ago. 2026): recolección de datos de precios en mercados, puestos pesqueros y productores de arroz; taller de finanzas y emprendimiento."]),
+  (L("180 Degrees Consulting PUCP",PJ+"180dc-gestion/"),"Directora de Finanzas y Recaudación (mar. - jul. 2026) · Consultora de estrategia (ago. 2025 - feb. 2026)",[
+    "Registro contable a partir de estados de cuenta, cobro de membresías, talleres "+L("Conexión 180","https://www.instagram.com/p/DaGVMIxEdIf/")+", rifa pro fondos y "+L("portal de transparencia financiera",PJ+"portal-180dc/")+".",
+    "Consultoría para la ONG "+L("Sálvame Pucallpa","https://www.instagram.com/salvamepucallpa/")+": empresas prospecto, propuesta de valor y estrategia de recaudación."]),
+  ("ID-One","Responsable de Finanzas y Modelo de Negocio · ago. 2026 - presente",["Startup B2B de verificación de identidad; costo unitario por verificación y modelo de negocio. Programa de incubación NEXPRO 2026-2 (NEXUM, CIDE PUCP)."]),
+  (L("Rikuy Salud",PJ+"rikuy-salud/"),"Cofundadora · 2026",["Idea de app para orientar a pacientes en el sistema de salud público peruano. Laboratorio de Emprendimientos 2026, EQUIPU PUCP. Equipo de cinco personas."]),
  ]),
  ("Reconocimientos","inv",[("Premios y puestos","",[
+    "2026 · Bloomberg Global Trading Challenge: puesto 31 de 3,292 equipos en el mundo y 2.º lugar en Latinoamérica (equipo ALPHA HORIZON, PUCP).",
+    "2026 · Reto RSU PUCP: equipo ganador (Ruway Sinergia, iniciativa Criando en Comunidad).",
+    "2025 · Finalista global (top 5), Project Green Challenge, "+L("Turning Green","https://turninggreen.org/")+".",
     "2025 · Primer puesto (1/87), Seminario de Tesis 1, PUCP. Nota 18.","2025 · Primer puesto (1/44), Laboratorio de Programación: R y Python, PUCP. Nota 18.",
-    "2025 · Finalista global (top 14), Project Green Challenge, "+L("Turning Green","https://turninggreen.org/")+".","2024 · Primer puesto (1/14), Laboratorio de Escritura Académica, PUCP. Nota 17.",
-    '2024 · Participante, "Menos barreras, más competencia", INDECOPI.',"2024 · Editatón 2024-2 (Wikipedia, PUCP): mejora de contenidos de economía de género."])]),
- ("Voluntariado y trabajo de campo","datos",[("Campo y comunidad","",[
-    "Dirección de Responsabilidad Social y Desarrollo Sostenible, PUCP. Levantamiento de datos socioeconómicos y de riesgo de desastres en el torrente de Quirio. ago. - nov. 2025 (15 h de campo).",
-    "Universitarios sin Fronteras. Encuestadora y asistente de campo, 2024. Programación del instrumento en ODK/SurveyCTO, aleatorización espacial y chequeos de consistencia.",
-    "RSU PUCP. Facilitadora de alfabetización digital para adultos mayores, 2024.",
-    "Asociación de Estudiantes de Economía (AEE) PUCP. Organización de eventos y talleres; talleres de economía para escolares, 2022 - 2024."])]),
+    "2024 · Primer puesto (1/14), Laboratorio de Escritura Académica, PUCP. Nota 17."])]),
+ ("Trabajo de campo y voluntariado","datos",[("Campo y comunidad","",[
+    "Universitarios sin Fronteras, Comisión de Investigación. Levantamiento de datos socioeconómicos en el torrente de Quirio, Chosica (ago. - nov. 2025): encuestas en KoboToolbox, recolección en campo y chequeos de consistencia y de cumplimiento de la aleatorización.",
+    "RSU PUCP. Taller de informática para adultos mayores (UNEX), 2025-2.",
+    "RSU PUCP. Mediación cultural de la exposición Mujeres 100 PUCP (8M), mar. 2025."])]),
  ("Cursos y habilidades","ia",[("Cursos y certificados","",[
     "Excel Avanzado: Macros, INFOPUCP, feb. 2025, 24 h, nota 20.","Taller de Programación en Economía Experimental, LEEX-PUCP, E2LabUP y CREE-UDEP, feb. - mar. 2025, 25 h.","Taller de Programación en Stata aplicado a CCSS, Q-LAB PUCP, 2025-1, 10 h."]),
    ("Habilidades","",[
-    "Datos: Stata (avanzado), R (tidyverse, Quarto), Python (pandas, NumPy), SQL, Excel/VBA.","Métodos: RCT, DiD, IV, RDD, control sintético, logit multinomial con panel (Mundlak), ML supervisado y no supervisado, series de tiempo.",
-    "Campo: SurveyCTO, ODK, KoBoToolbox, controles de calidad (HFC, back checks).","Reporte: LaTeX/Overleaf, Quarto, GitHub Actions, Claude Code con skills y MCP.","Idiomas: español nativo; inglés intermedio."])]),
+    "Datos: Stata (avanzado), R (tidyverse, Shiny, Quarto), Python (pandas, geopandas), SQL, Excel/VBA, Google Apps Script.","Métodos: RCT, DiD, IV, RDD, control sintético, logit multinomial con panel (Mundlak), ML supervisado y no supervisado, series de tiempo, análisis cualitativo.",
+    "Campo: SurveyCTO, KoboToolbox, auditorías y controles de calidad de encuestas.","Reporte: LaTeX/Beamer/Overleaf, Quarto, git, GitHub Actions, Claude Code con skills y MCP.","Idiomas: español nativo; inglés intermedio."])]),
     ]
 
 def cv():
