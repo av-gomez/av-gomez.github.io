@@ -292,11 +292,38 @@ def tr(p):
 def link_attr(u):
     return ' target="_blank" rel="noopener"' if u.startswith("http") else ""
 
+ACAD_ES = dict(
+    cargo="Estudiante de Economía, PUCP · Practicante de investigación, IPA Perú",
+    intereses="<strong>Intereses:</strong> economía de la salud, evaluación de impacto, políticas sociales y datos de encuestas.",
+    inv="Investigación", ra="Asistencia de investigación", datos="Proyectos de datos y código", lid="Liderazgo y gestión", premios="Premios",
+    tesis_meta="Tesis de licenciatura en Economía, PUCP (en curso). Asesor: Pedro Francke.",
+    les_meta="Ybañez, M. y Gomez, A. (2025). Blog del Laboratorio de Estudios Sociales, PUCP.",
+    wp_meta="Gomez, A. (2025). Documento de trabajo.",
+    con="Con", resumen_btn="Resumen", demo="Demo", codigo="Código",
+    premios_lista=["Bloomberg Global Trading Challenge 2026: puesto 31 de 3,292 equipos en el mundo y 2.º en Latinoamérica.",
+                   "Primer puesto (1/87) en Seminario de Tesis 1, PUCP, 2025.",
+                   "Finalista global (top 5), Project Green Challenge, Turning Green, 2025.",
+                   "Reto RSU PUCP 2026: equipo ganador."],
+)
+ACAD_EN = dict(
+    cargo="Economics student, PUCP · Research intern, IPA Peru",
+    intereses="<strong>Interests:</strong> health economics, impact evaluation, social policy and survey data.",
+    inv="Research", ra="Research assistance", datos="Data and code projects", lid="Leadership and management", premios="Awards",
+    tesis_meta="Undergraduate thesis in Economics, PUCP (in progress). Advisor: Pedro Francke.",
+    les_meta="Ybañez, M. and Gomez, A. (2025). Blog of the Social Studies Lab, PUCP. In Spanish.",
+    wp_meta="Gomez, A. (2025). Working paper. In Spanish.",
+    con="With", resumen_btn="Abstract", demo="Demo", codigo="Code",
+    premios_lista=["Bloomberg Global Trading Challenge 2026: 31st of 3,292 teams worldwide and 2nd in Latin America.",
+                   "First place (1/87) in Thesis Seminar 1, PUCP, 2025.",
+                   "Global finalist (top 5), Project Green Challenge, Turning Green, 2025.",
+                   "PUCP Social Responsibility Challenge 2026: winning team."],
+)
+def A(k): return (ACAD_ES if LANG == "es" else ACAD_EN)[k]
+
 def pagina(ruta, titulo, cuerpo, desc=None):
     desc = desc or BIOT()
     full = f"{titulo} | {NOMBRE}" if titulo != NOMBRE else NOMBRE
     ruta_es, ruta_en = ruta, "/en" + ruta
-    otro = ruta_en if LANG == "es" else ruta_es
     return f'''<!doctype html>
 <html lang="{LANG}">
 <head>
@@ -313,32 +340,27 @@ def pagina(ruta, titulo, cuerpo, desc=None):
 <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/estilos.css">
 </head>
 <body>
 <a class="saltar" href="#contenido">{U("saltar")}</a>
 <header class="barra">
-  <a class="marca" href="/"><span class="punto"></span>Amanda Gomez</a>
+  <a class="marca" href="/">{NOMBRE}</a>
   <nav>
+    <a href="/#investigacion">{A("inv")}</a>
     <a href="/#proyectos">{U("proyectos")}</a>
     <a href="/publicaciones/">{U("publicaciones")}</a>
     <a href="/cv/">{U("cv")}</a>
-    <a class="cta" href="{CV_PDF}">{U("pdf")}</a>
-    <span class="idioma"><a data-fijo href="{ruta_es}"{' class="activo" aria-current="true"' if LANG == 'es' else ''} lang="es">ES</a><a data-fijo href="{ruta_en}"{' class="activo" aria-current="true"' if LANG == 'en' else ''} lang="en">EN</a></span>
+    <span class="idioma"><a data-fijo href="{ruta_es}"{' class="activo" aria-current="true"' if LANG == 'es' else ''} lang="es">ES</a> / <a data-fijo href="{ruta_en}"{' class="activo" aria-current="true"' if LANG == 'en' else ''} lang="en">EN</a></span>
   </nav>
 </header>
 <main id="contenido">
 {cuerpo}
 </main>
 <footer class="pie">
-  <div><strong>{NOMBRE}</strong><br>{U("lima")}</div>
-  <div class="pie-links">
-    <a href="mailto:{CORREO}">{U("correo")}</a>
-    <a href="{GITHUB}" target="_blank" rel="noopener">GitHub</a>
-    <a href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a>
-    <a href="{CV_PDF}">{U("cv_pdf")}</a>
-  </div>
+  <span>{NOMBRE} · {U("lima")}</span>
+  <span><a href="mailto:{CORREO}">{U("correo")}</a> · <a href="{GITHUB}" target="_blank" rel="noopener">GitHub</a> · <a href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a> · <a href="{CV_PDF}">{U("cv_pdf")}</a></span>
 </footer>
 </body>
 </html>
@@ -348,106 +370,78 @@ def pills(p, con_detalle=True):
     out = []
     for lab, url in p["links"]:
         u = f'/proyectos/{p["slug"]}/{url}' if url.startswith("#") else url
-        flecha = ' <span aria-hidden="true">↗</span>' if u.startswith("http") else ""
-        out.append(f'<a class="pill pill-fuerte" href="{u}"{link_attr(u)}>{e(lab)}{flecha}</a>')
+        out.append(f'<a href="{u}"{link_attr(u)}>{e(lab)}</a>')
     if con_detalle:
-        out.append(f'<a class="pill" href="/proyectos/{p["slug"]}/">{U("detalle")}</a>')
-    return "".join(out)
+        out.append(f'<a href="/proyectos/{p["slug"]}/">{U("detalle")}</a>')
+    return " · ".join(out)
 
-def etiqueta(p):
-    if p.get("con"):
-        return ("Con " if LANG == "es" else "With ") + p["con"]
-    return tipo_nombre(p["tipo"])
-
-def tarjeta(p0):
+def item(p0, meta=None):
     p = tr(p0)
-    return f"""<article class="caja tipo-{p["tipo"]}">
-  <a class="cubre" href="/proyectos/{p["slug"]}/" aria-label="{e(p["titulo"])}">
-    <img src="/images/portadas/{p["slug"]}.webp" alt="{e(p["alt"])}" loading="lazy">
-    <span class="etiqueta">{e(etiqueta(p))}</span>
-    <span class="cifra"><b>{e(p["num"])}</b><small>{e(p["num_label"])}</small></span>
-  </a>
-  <div class="caja-cuerpo">
-    <h3><a href="/proyectos/{p["slug"]}/">{e(p["titulo"])}</a></h3>
-    <p>{e(p["pregunta"])}</p>
-    <div class="pills">{pills(p)}</div>
-  </div>
-</article>"""
+    m = f'<p class="meta">{meta}</p>' if meta else ""
+    return f'''<div class="item">
+  <h3><a href="/proyectos/{p["slug"]}/">{e(p["titulo"])}</a></h3>{m}
+  <p>{e(p["pregunta"])}</p>
+  <p class="enlaces">{pills(p)}</p>
+</div>'''
+
+def por_slug(s): return next(p for p in PROYECTOS if p["slug"] == s)
 
 def inicio():
-    dest = [p for p in PROYECTOS if p.get("destacado")]
-    chips = "".join(f'<a class="chip tipo-{k}" href="#{k}">{e(tipo_nombre(k))} <small>{sum(p["tipo"]==k for p in PROYECTOS)}</small></a>' for k, _, _ in TIPOS)
-    secciones = ""
-    for k, _, _ in TIPOS:
-        resto = [p for p in PROYECTOS if p["tipo"] == k and not p.get("destacado")]
-        top = [p for p in PROYECTOS if p["tipo"] == k and p.get("destacado")]
-        asist = [p for p in resto if p.get("grupo") == "ra"]
-        ra = (f'<div class="tipo-cabeza subgrupo"><h3>{U("ra_t")}</h3><p>{U("ra_s")} <a href="/proyectos/lis-dashboard/">LIS</a>.</p></div><div class="rejilla">{"".join(tarjeta(p) for p in asist)}</div>') if asist else ""
-        aviso = f'<p class="tambien">{U("destacado")} <a href="/proyectos/{top[0]["slug"]}/">{e(tr(top[0])["titulo"])}</a></p>' if top else ""
-        secciones += f'''<section class="tipo-seccion tipo-{k}" id="{k}">
-  <div class="tipo-cabeza"><h2>{e(tipo_nombre(k))}</h2><p>{e(tipo_desc(k))}</p>{aviso}</div>
-  <div class="rejilla">{"".join(tarjeta(p) for p in resto if not p.get("grupo"))}</div>{ra}
-</section>'''
-    nombres = [a for _, a, _ in PIEZAS] if LANG == "es" else EN.PIEZAS
-    piezas = "".join(f'<a class="pieza" href="{u}"{link_attr(u)}><img src="/images/{i}" alt="{e(n)}" loading="lazy"><span>{e(n)}</span></a>' for (i, _, u), n in zip(PIEZAS, nombres))
-    c = f'''<section class="hero">
-  <div class="hero-texto">
-    <p class="sobre">{U("sobre")}</p>
-    <h1>Amanda<br>Gomez <em>Flores</em></h1>
-    <p class="bio">{e(BIOT())}</p>
-    <div class="botones">
-      <a class="boton amarillo" href="{CV_PDF}">{U("descargar")}</a>
-      <a class="boton" href="#proyectos">{U("ver")}</a>
-      <a class="boton linea" href="{GITHUB}" target="_blank" rel="noopener">GitHub</a>
-      <a class="boton linea" href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a>
-      <a class="boton linea" href="mailto:{CORREO}">{U("correo")}</a>
-    </div>
-  </div>
-  <div class="hero-foto">
-    <div class="sol"></div>
-    <img src="/images/foto-recorte.webp" alt="Amanda Gomez Flores">
-    <a class="flota f1 tipo-datos" href="/proyectos/lis-dashboard/"><b>54</b> {U("f1")}</a>
-    <a class="flota f2 tipo-ia" href="/proyectos/mcp-bcrp/"><b>10/10</b> {U("f2")}</a>
-    <a class="flota f3 tipo-inv" href="/proyectos/tesis-proveedor-salud/"><b>1/87</b> {U("f3")}</a>
+    res_txt = RESUMEN_TESIS if LANG == "es" else EN.RESUMEN
+    tesis = tr(por_slug("tesis-proveedor-salud"))
+    les = tr(por_slug("pobreza-de-tiempo"))
+    pub_wp = PUBLICACIONES[2][1]
+    ra = [p for p in PROYECTOS if p.get("grupo") == "ra"] + [por_slug("lis-dashboard")]
+    datos = [p for p in PROYECTOS if p["tipo"] in ("datos", "ia") and p["slug"] not in ("lis-dashboard",)]
+    lid = [p for p in PROYECTOS if p["tipo"] == "imp"] + [por_slug("elecciones-edicion-les")]
+    c = f'''<section class="perfil">
+  <img class="foto" src="/images/foto-recorte.webp" alt="{NOMBRE}">
+  <div>
+    <h1>{NOMBRE}</h1>
+    <p class="cargo">{A("cargo")}</p>
+    <p>{e(BIOT())}</p>
+    <p>{A("intereses")}</p>
+    <p class="enlaces"><a href="mailto:{CORREO}">{U("correo")}</a> · <a href="{CV_PDF}">{U("cv_pdf")}</a> · <a href="{GITHUB}" target="_blank" rel="noopener">GitHub</a> · <a href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a></p>
   </div>
 </section>
-<section class="cintas">
-  <a class="cinta tipo-datos" href="/proyectos/lis-dashboard/"><b>1,060</b>{U("c1")}</a>
-  <a class="cinta tipo-inv" href="/proyectos/tesis-proveedor-salud/"><b>17,339</b>{U("c2")}</a>
-  <a class="cinta tipo-ia" href="/proyectos/skills-enaho/"><b>27.58 %</b>{U("c3")}</a>
-  <a class="cinta tipo-imp" href="/proyectos/portal-180dc/"><b>6</b>{U("c4")}</a>
-</section>
-<section class="destacados" id="proyectos">
-  <div class="titular"><h2>{U("mejores")}</h2><p>{U("mejores_sub")}</p></div>
-  <div class="bento">{"".join(tarjeta(p) for p in dest)}</div>
-</section>
-<section class="filtro">
-  <h2>{U("todos")}</h2>
-  <div class="chips">{chips}</div>
-</section>
-{secciones}
-<section class="piezas">
-  <div class="titular claro"><h2>{U("piezas")}</h2><p>{U("piezas_sub")} <a href="https://lespucp.wixsite.com/laboratorio-de-estud" target="_blank" rel="noopener">{U("les")}</a>.</p></div>
-  <div class="carrusel">{piezas}</div>
-</section>
-<section class="ruta">
-  <div class="titular"><h2>{U("donde")}</h2><p><a href="/cv/">{U("cv_completo")}</a></p></div>
-  <div class="ruta-cajas">
-    <a class="paso tipo-ia" href="/proyectos/ipa-emc/"><small>{U("p1f")}</small><b>IPA Perú</b>{U("p1")}</a>
-    <a class="paso tipo-datos" href="/proyectos/lis-dashboard/"><small>{U("p2f")}</small><b>{U("p2n")}</b>{U("p2")}</a>
-    <a class="paso tipo-inv" href="/proyectos/elecciones-edicion-les/"><small>{U("p3f")}</small><b>{U("p3n")}</b>{U("p3")}</a>
-    <a class="paso tipo-imp" href="/proyectos/180dc-gestion/"><small>{U("p4f")}</small><b>180 Degrees Consulting PUCP</b>{U("p4")}</a>
+<section id="investigacion">
+  <h2>{A("inv")}</h2>
+  <div class="item">
+    <h3><a href="/proyectos/tesis-proveedor-salud/">{e(PUBLICACIONES[0][1])}</a></h3>
+    <p class="meta">{A("tesis_meta")}</p>
+    <details><summary>{A("resumen_btn")}</summary><p>{e(res_txt)}</p></details>
   </div>
-  <div class="herramientas">{"".join(f"<span>{h}</span>" for h in U("herr"))}</div>
+  <div class="item">
+    <h3><a href="{POST_LES}" target="_blank" rel="noopener">{e(PUBLICACIONES[1][1])}</a></h3>
+    <p class="meta">{A("les_meta")}</p>
+  </div>
+  <div class="item">
+    <h3>{e(pub_wp)}</h3>
+    <p class="meta">{A("wp_meta")}</p>
+  </div>
+</section>
+<section id="ra">
+  <h2>{A("ra")}</h2>
+  {"".join(item(p, (A("con") + " " + e(p["con"])) if p.get("con") else None) for p in ra)}
+</section>
+<section id="proyectos">
+  <h2>{A("datos")}</h2>
+  {"".join(item(p) for p in datos)}
+</section>
+<section id="liderazgo">
+  <h2>{A("lid")}</h2>
+  {"".join(item(p) for p in lid)}
+</section>
+<section id="premios">
+  <h2>{A("premios")}</h2>
+  <ul>{"".join(f"<li>{e(x)}</li>" for x in A("premios_lista"))}</ul>
 </section>'''
     return pagina("/", NOMBRE, c)
 
 def proyecto(p0, i):
     p = tr(p0)
-    stats = "".join(f'<div class="stat"><b>{e(n)}</b><span>{e(l)}</span></div>' for n, l in p["stats"])
+    stats = "".join(f'<li><b>{e(n)}</b> {e(l)}</li>' for n, l in p["stats"])
     txt = "".join(f"<p>{x}</p>" for x in p["texto"])
-    fit = " ajustar" if p.get("fit") == "contain" else ""
-    osc = " oscuro" if p.get("oscuro") else ""
     demo = ""
     if p.get("demo"):
         demo = f'<section class="demo"><h2>{U("prueba")}</h2><iframe src="{p["demo"]}" title="{e(p["titulo"])}" loading="lazy"></iframe></section>'
@@ -457,28 +451,18 @@ def proyecto(p0, i):
     res_txt = RESUMEN_TESIS if LANG == "es" else EN.RESUMEN
     resumen = f'<section class="resumen" id="resumen"><h2>{U("resumen")}</h2><p>{e(res_txt)}</p></section>' if p.get("resumen") else ""
     nota = f'<p class="nota">{e(p["nota"])}</p>' if p.get("nota") else ""
-    video = ""
-    if p.get("video"):
-        video = f'\n<!-- Cuando el video esté en YouTube como no listado, pega aquí:\n<iframe width="100%" height="400" src="https://www.youtube.com/embed/ID_DEL_VIDEO" title="{e(p["video"])}" allowfullscreen></iframe>\n-->\n'
-    ant = tr(PROYECTOS[i-1]); sig = tr(PROYECTOS[(i+1) % len(PROYECTOS)])
-    c = f'''<div class="tipo-{p["tipo"]}">
-<section class="pcabeza">
-  <a class="volver" href="/#{p["tipo"]}">← {e(tipo_nombre(p["tipo"]))}</a>
-  <h1>{e(p["titulo"])}</h1>
+    meta = f'<p class="meta">{A("con")} {e(p["con"])}</p>' if p.get("con") else ""
+    fig = "" if p["img"].startswith("portadas/") else f'<figure class="pimg"><a href="/images/{p["img"]}"><img src="/images/{p["img"]}" alt="{e(p["alt"])}"></a></figure>'
+    c = f'''<article class="ficha">
+  <p class="volver"><a href="/">← {NOMBRE}</a></p>
+  <h1>{e(p["titulo"])}</h1>{meta}
   <p class="ppregunta">{e(p["pregunta"])}</p>
-  <div class="pills">{pills(p, False)}</div>
-</section>
-<section class="stats">{stats}</section>
-<div class="pcuerpo">
-  <a class="pimg{fit}{osc}" href="/images/{p["img"]}"><img src="/images/{p["img"]}" alt="{e(p["alt"])}"></a>
-  <div class="ptexto"><h2>{U("que")}</h2>{txt}{nota}</div>
-</div>
-{demo}{video}{gal}{resumen}
-<nav class="vecinos">
-  <a href="/proyectos/{ant["slug"]}/"><small>{U("anterior")}</small>{e(ant["titulo"])}</a>
-  <a href="/proyectos/{sig["slug"]}/"><small>{U("siguiente")}</small>{e(sig["titulo"])}</a>
-</nav>
-</div>'''
+  <p class="enlaces">{pills(p, False)}</p>
+  <ul class="datos-clave">{stats}</ul>
+  <h2>{U("que")}</h2>{txt}{nota}
+  {fig}
+  {demo}{gal}{resumen}
+</article>'''
     return pagina(f'/proyectos/{p["slug"]}/', p["titulo"], c, desc=p["pregunta"])
 
 def publicaciones():

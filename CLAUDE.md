@@ -5,7 +5,7 @@ Sitio personal de Amanda Gomez Flores (Economía PUCP, IPA Perú). Es HTML y CSS
 ## Dónde va cada cosa
 - Contenido (proyectos, CV, publicaciones): `generar.py`. Para agregar un proyecto, suma un diccionario a `PROYECTOS`.
 - Versión en inglés: `contenido_en.py`, con las mismas claves que `PROYECTOS`. Todo proyecto nuevo debe tener su entrada ahí.
-- Diseño: `docs/estilos.css`. Cada tipo de proyecto tiene su color (`.tipo-datos`, `.tipo-ia`, `.tipo-inv`, `.tipo-imp`).
+- Diseño: `docs/estilos.css`. Estilo académico sobrio (dic. 2026): una columna, fondo blanco, serif en títulos, enlaces de texto. Las portadas de `images/portadas/` ya no se muestran en las fichas.
 - Fotos y figuras: `docs/images/` (JPG o WebP, menos de 400 KB).
 - PDFs y reportes: `docs/files/`.
 - Después de editar: `python generar.py`. Nunca edites a mano los `index.html` de `docs/`, porque se sobrescriben.
